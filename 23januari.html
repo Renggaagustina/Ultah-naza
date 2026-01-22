@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+
+body.magic {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 350px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+h1 {
+  color: #ff5e78;
+  font-size: 26px;
+}
+
+p {
+  font-size: 15px;
+  color: #444;
+}
+
+.cake {
+  font-size: 80px;
+  margin: 15px 0;
+  animation: wiggle 1.5s infinite;
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0); }
+  25% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ff5e78;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff2f55;
+  transform: scale(1.05);
+}
+
+.surprise {
+  display: none;
+  margin-top: 20px;
+}
+
+.bear {
+  font-size: 70px;
+  animation: jump 1s infinite;
+}
+
+@keyframes jump {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+#speech {
+  margin-top: 12px;
+  background: #fff3f6;
+  border-radius: 15px;
+  padding: 12px;
+  font-size: 14px;
+  min-height: 40px;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 40px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+@media (max-width:480px) {
+  h1 { font-size: 22px; }
+  p { font-size: 14px; }
+  .cake { font-size: 64px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🎉 Selamat Ulang Tahun, Naza! 🎉</h1>
+  <p id="date" style="font-size:13px;color:#777"></p>
+
+  <div class="cake">🎂</div>
+
+  <p>
+    Hari ini resmi bertambah umur 🎈<br>
+    semakin bertambah dewasa semoga menjadi pribadi yang lebih tenang 😆
+  </p>
+
+  <p>
+    Semoga hari ini penuh tawa,<br>
+  </p>
+
+  <button onclick="showSurprise()">🎁 Klik buat kejutan 🎁</button>
+
+  <div class="surprise" id="surprise">
+    <div class="bear">🧸</div>
+    <div id="speech"></div>
+    <p style="margin-top:10px;font-weight:bold;">sorry kurang rapi</p>
+  </div>
+</div>
+
+<!-- Balon -->
+<div class="balloon" style="left:10%">🎈</div>
+<div class="balloon" style="left:30%;animation-delay:1s">🎈</div>
+<div class="balloon" style="left:50%;animation-delay:2s">🎈</div>
+<div class="balloon" style="left:70%;animation-delay:3s">🎈</div>
+<div class="balloon" style="left:90%;animation-delay:4s">🎈</div>
+
+<script>
+const today = new Date();
+document.getElementById("date").innerText =
+  "📅 " + today.toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  document.body.classList.add("magic");
+  startTalking();
+}
+
+function startTalking() {
+  const texts = [
+    "🧸 Naza! Selamat ulang tahun 🎉",
+    "🧸 Semoga segera lulus job",
+    "🧸 Umur nambah, rezeki nambah ✨",
+  ];
+
+  const speech = document.getElementById("speech");
+  let i = 0;
+  speech.innerText = texts[i];
+
+  setInterval(() => {
+    i = (i + 1) % texts.length;
+    speech.innerText = texts[i];
+  }, 2500);
+}
+</script>
+
+</body>
+</html>
